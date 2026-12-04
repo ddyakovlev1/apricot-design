@@ -1,0 +1,162 @@
+/* Apricot — component styles. Every value comes from tokens (tokens.css). */
+body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 20px; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.ap-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-4); }
+.ap-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.ap-label { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+
+/* Focus — one rule for every control */
+.ap-focusable:focus-visible, .ap-btn:focus-visible, .ap-seg button:focus-visible, .ap-iconbtn:focus-visible, .ap-th:focus-visible, .ap-act:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* Switch */
+.ap-switch { position: relative; display: inline-block; width: 44px; height: 26px; flex: none; }
+.ap-switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.ap-switch .track { position: absolute; inset: 0; border-radius: var(--radius-full); background: var(--track-off); transition: background var(--duration-track) var(--ease-out); }
+.ap-switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: var(--radius-full); background: var(--knob); box-shadow: var(--shadow-knob); transition: transform var(--duration-switch) var(--ease-switch); }
+.ap-switch input:checked + .track { background: var(--accent); }
+.ap-switch input:checked + .track::after { transform: translateX(18px); }
+.ap-switch input:focus-visible + .track { box-shadow: 0 0 0 3px var(--focus-ring); }
+.ap-switch input:disabled { cursor: default; }
+.ap-switch input:disabled + .track { opacity: .45; }
+
+/* Button */
+.ap-btn { font: inherit; font-size: 15px; font-weight: 500; height: 34px; padding: 0 var(--space-4); border-radius: var(--radius-md); border: 0; background: var(--surface-2); color: var(--ink); box-shadow: var(--shadow-sm); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); transition: background var(--duration-hover) var(--ease-out), color var(--duration-hover) var(--ease-out), transform var(--duration-hover) var(--ease-out); }
+.ap-btn:hover { background: var(--surface-3); }
+.ap-btn:active { transform: scale(var(--scale-press)); }
+.ap-btn-primary { background: var(--accent-fill); color: var(--on-accent); }
+.ap-btn-primary:hover { background: var(--accent-fill-hover); }
+.ap-btn-plain { background: none; box-shadow: none; color: var(--accent-text); padding: 0 var(--space-2); }
+.ap-btn-plain:hover { background: var(--accent-soft); }
+.ap-btn-danger { color: var(--danger); }
+.ap-btn:disabled { opacity: .45; cursor: default; transform: none; }
+.ap-btn svg { width: 16px; height: 16px; }
+
+/* Checkbox & radio */
+.ap-check { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; user-select: none; }
+.ap-check input { appearance: none; -webkit-appearance: none; margin: 0; width: 18px; height: 18px; flex: none; border: 1.5px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface-2); display: grid; place-items: center; cursor: pointer; transition: background var(--duration-check) var(--ease-out), border-color var(--duration-check) var(--ease-out); }
+.ap-check input[type="radio"] { border-radius: var(--radius-full); }
+.ap-check input:checked { background: var(--accent); border-color: var(--accent); }
+.ap-check input[type="checkbox"]:checked::after { content: ""; width: 5px; height: 9px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); animation: ap-tick-in var(--duration-check) var(--ease-out); }
+.ap-check input[type="radio"]:checked::after { content: ""; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--on-accent); animation: ap-dot-in var(--duration-check) var(--ease-out); }
+.ap-check input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* Segmented control */
+.ap-seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--radius-md); background: var(--surface-2); }
+.ap-seg button { font: inherit; font-size: 13px; font-weight: 500; height: 28px; padding: 0 var(--space-3); border: 0; border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; transition: background var(--duration-hover) var(--ease-out), color var(--duration-hover) var(--ease-out), box-shadow var(--duration-hover) var(--ease-out); }
+.ap-seg button:hover { color: var(--ink); }
+.ap-seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+/* Text field */
+.ap-field { font: inherit; font-size: 15px; height: 34px; padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--control-border); background: var(--surface-2); color: var(--ink); width: 240px; box-sizing: border-box; transition: border-color var(--duration-check) var(--ease-out), box-shadow var(--duration-check) var(--ease-out); }
+.ap-field::placeholder { color: var(--ink-3); }
+.ap-field::selection { background: var(--accent-soft); color: var(--ink); }
+/* 1px control-border at rest; 2px accent in focus, 2px danger on error (inset shadow adds the 2nd pixel, so nothing shifts) */
+.ap-field:focus { outline: none; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ap-field.is-error { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.ap-field-mono { font-family: var(--font-mono); font-size: 13px; }
+.ap-hint { font-size: 12px; line-height: 16px; color: var(--ink-2); margin-top: var(--space-1); }
+.ap-hint.is-error { color: var(--danger); }
+
+/* Slider */
+.ap-slider { -webkit-appearance: none; appearance: none; width: 240px; height: 22px; background: none; margin: 0; cursor: pointer; --p: 50%; }
+.ap-slider::-webkit-slider-runnable-track { height: 4px; border-radius: var(--radius-full); background: linear-gradient(to right, var(--accent) var(--p), var(--surface-2) var(--p)); }
+.ap-slider::-moz-range-track { height: 4px; border-radius: var(--radius-full); background: var(--surface-2); }
+.ap-slider::-moz-range-progress { height: 4px; border-radius: var(--radius-full); background: var(--accent); }
+.ap-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: var(--radius-full); background: var(--knob); box-shadow: var(--shadow-knob); transition: box-shadow var(--duration-hover) var(--ease-out); }
+.ap-slider::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: var(--radius-full); background: var(--knob); box-shadow: var(--shadow-knob); }
+.ap-slider:focus-visible { outline: none; }
+.ap-slider:focus-visible::-webkit-slider-thumb { box-shadow: var(--shadow-knob), 0 0 0 3px var(--focus-ring); }
+
+/* Settings group (card with rows) */
+.ap-group-label { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 var(--space-2) var(--space-4); }
+.ap-card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+.ap-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); min-height: 28px; }
+.ap-item + .ap-item { border-top: 1px solid var(--line); }
+.ap-item .text { flex: 1; min-width: 0; }
+.ap-item .title { font-size: 15px; line-height: 20px; }
+.ap-item .desc { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.ap-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink-2); }
+.ap-badge-accent { background: var(--accent-soft); color: var(--accent-text); }
+.ap-badge-success { color: var(--success); }
+.ap-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: currentColor; }
+.ap-mono { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+
+/* ---------- Motion: shared keyframes and helpers ---------- */
+@keyframes ap-tick-in { from { opacity: 0; transform: translateY(-1px) rotate(45deg) scale(.4); } to { opacity: 1; transform: translateY(-1px) rotate(45deg) scale(1); } }
+@keyframes ap-dot-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes ap-appear { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes ap-disappear { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.96); } }
+@keyframes ap-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ap-spin-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+/* Appear / disappear: add the class, remove the element on animationend */
+.ap-appear { animation: ap-appear var(--duration-appear) var(--ease-out) both; }
+.ap-disappear { animation: ap-disappear var(--duration-appear) var(--ease-out) both; pointer-events: none; }
+/* One full counter-clockwise turn (reset button); put it on the <svg> */
+.ap-spin { animation: ap-spin-ccw var(--duration-spin) var(--ease-in-out); }
+.ap-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+.ap-icon-20 { width: 20px; height: 20px; }
+.ap-money { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--success); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- IconButton: round icon-only buttons ---------- */
+.ap-iconbtns { display: inline-flex; align-items: center; gap: var(--space-icon-gap); }
+.ap-iconbtn { width: 36px; height: 36px; flex: none; border: 0; padding: 0; border-radius: var(--radius-full); display: inline-grid; place-items: center; cursor: pointer; background: var(--surface-2); color: var(--ink-2); box-shadow: var(--shadow-sm); transition: background var(--duration-hover) var(--ease-out), color var(--duration-hover) var(--ease-out), transform var(--duration-hover) var(--ease-out); }
+.ap-iconbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ap-iconbtn:hover { background: var(--surface-3); color: var(--ink); }
+.ap-iconbtn:active { transform: scale(var(--scale-press)); }
+.ap-iconbtn-primary { background: var(--accent-fill); color: var(--on-accent); }
+.ap-iconbtn-primary:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+.ap-iconbtn-primary svg { stroke-width: 2; }
+.ap-iconbtn:disabled { opacity: .45; cursor: default; transform: none; }
+
+/* ---------- SortChip: words for the list's current state ---------- */
+.ap-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: var(--surface-2); color: var(--ink-2); transition: background var(--duration-appear) var(--ease-out), color var(--duration-appear) var(--ease-out); }
+.ap-chip.is-changed { background: var(--accent-soft); color: var(--accent-text); }
+
+/* ---------- DataTable: sortable list with contextual columns ---------- */
+.ap-window { display: inline-flex; flex-direction: column; gap: var(--space-4); min-width: 360px; max-width: 100%; box-sizing: border-box; padding: var(--space-6); }
+.ap-head { display: flex; align-items: center; gap: var(--space-3); }
+.ap-head .ap-h { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.ap-head .ap-iconbtns { margin-left: auto; }
+.ap-table { border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); font-size: 15px; line-height: 20px; }
+.ap-table th { text-align: left; font-weight: 500; font-size: 13px; line-height: 18px; color: var(--ink-2); padding: var(--space-3) var(--space-4) var(--space-2); white-space: nowrap; }
+.ap-table td { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); white-space: nowrap; transition: background var(--duration-hover) var(--ease-out); }
+.ap-table td.num, .ap-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ap-table td.act, .ap-table th.act { width: 28px; padding-left: 0; padding-right: var(--space-2); }
+.ap-table td.act:last-child, .ap-table th.act:last-child { padding-right: var(--space-3); }
+.ap-table tbody tr:hover td { background: var(--surface-2); }
+.ap-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius-lg); }
+.ap-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius-lg); }
+.ap-table tr.is-editing td { background: var(--surface-2); padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.ap-table tr.is-editing td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.ap-table .ap-field { height: 28px; width: 100%; min-width: 0; font-size: 15px; padding: 0 var(--space-2); }
+.ap-th { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-1); border-radius: var(--radius-sm); transition: color var(--duration-hover) var(--ease-out); }
+.ap-th:hover { color: var(--ink); }
+.ap-th[aria-sort="ascending"], .ap-th[aria-sort="descending"] { color: var(--ink); }
+.ap-sort-arrow { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--duration-flip) var(--ease-in-out); }
+.ap-sort-arrow.is-down { transform: rotate(180deg); }
+.ap-sort-arrow.ap-appear { animation-name: ap-fade-in; } /* fade only: the arrow's own transform is its direction */
+.ap-act { width: 28px; height: 28px; border: 0; padding: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-2); display: inline-grid; place-items: center; cursor: pointer; transition: background var(--duration-hover) var(--ease-out), color var(--duration-hover) var(--ease-out), transform var(--duration-hover) var(--ease-out); }
+.ap-act svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ap-act:active { transform: scale(var(--scale-press)); }
+.ap-act-delete:hover { color: var(--danger); }
+.ap-act-done:hover { color: var(--success); }
+.ap-foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: 0 var(--space-4); }
+.ap-foot .lbl { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+
+/* ---------- ContextMenu: dark menus, tray menu too ---------- */
+.ap-menu { display: inline-flex; flex-direction: column; min-width: 220px; padding: var(--space-1); background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-md); font-size: 13px; line-height: 18px; }
+.ap-menu-item { display: flex; align-items: center; gap: var(--space-2); height: 30px; padding: 0 var(--space-3) 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; white-space: nowrap; transition: background var(--duration-hover) var(--ease-out); }
+.ap-menu-item:hover, .ap-menu-item:focus-visible { background: var(--surface-2); outline: none; }
+.ap-menu-item .mark { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.ap-menu-item .mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.ap-menu-item .hint { margin-left: auto; padding-left: var(--space-6); color: var(--ink-2); }
+.ap-menu-item.is-danger { color: var(--danger); }
+.ap-menu-sep { height: 1px; margin: var(--space-1) var(--space-2); background: var(--line); }
+
+/* ---------- AppIcon: graphite tile, accent glyph ---------- */
+.ap-appicon { display: inline-grid; place-items: center; background: var(--surface-2); color: var(--accent); border-radius: 22%; box-shadow: var(--shadow-sm); flex: none; }
+.ap-appicon svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Reduced motion: everything becomes instant ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; transition-delay: 0ms !important; }
+}
