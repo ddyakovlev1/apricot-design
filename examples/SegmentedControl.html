@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/apricot.css"><title>Сегментный переключатель</title></head>
+<body>
+<div id="root" class="ap-row">
+  <div class="ap-seg" role="group" aria-label="Вид">
+    <button aria-pressed="false">Список</button><button aria-pressed="true">Плитка</button><button aria-pressed="false">Таблица</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.ap-seg').forEach(function (g) {
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+});
+</script>
+</body>
+</html>

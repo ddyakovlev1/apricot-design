@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/apricot.css"><title>Контекстное меню</title></head>
+<body>
+<div id="root" class="ap-row" style="align-items:flex-start">
+  <div class="ap-menu" role="menu" aria-label="Меню значка в трее">
+    <button class="ap-menu-item" role="menuitem"><span class="mark"></span>Открыть окно</button>
+    <button class="ap-menu-item" role="menuitem"><span class="mark"></span>Добавить…<span class="hint">Ctrl+N</span></button>
+    <div class="ap-menu-sep" role="separator"></div>
+    <button class="ap-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="mark"></span>Запускать при входе</button>
+    <button class="ap-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="mark"></span>Напоминать за 3 дня</button>
+    <button class="ap-menu-item" role="menuitemcheckbox" aria-checked="false"><span class="mark"></span>Звук уведомлений</button>
+    <div class="ap-menu-sep" role="separator"></div>
+    <button class="ap-menu-item" role="menuitem"><span class="mark"></span>Выход</button>
+  </div>
+</div>
+<script>
+var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ap-appear"><path d="M20 6 9 17l-5-5"/></svg>';
+function paint(b) { var m = b.querySelector('.mark'); m.innerHTML = b.getAttribute('aria-checked') === 'true' ? CHECK : ''; }
+document.querySelectorAll('[role="menuitemcheckbox"]').forEach(function (b) {
+  paint(b);
+  b.addEventListener('click', function () { b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); paint(b); });
+});
+</script>
+</body>
+</html>

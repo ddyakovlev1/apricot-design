@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/apricot.css"><title>Плашка состояния</title></head>
+<body>
+<div id="root" class="ap-col">
+  <div style="display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap">
+    <span class="ap-chip">По дате, сначала ближайшие</span>
+    <span class="ap-chip is-changed">По цене, сначала дорогие</span>
+    <span class="ap-chip is-changed">По названию, от А до Я</span>
+  </div>
+  <div style="display:flex;gap:var(--space-2);align-items:center">
+    <span class="ap-label">Нажмите, чтобы сменить:</span>
+    <button class="ap-chip" id="c" style="border:0;cursor:pointer;font-family:inherit">По дате, сначала ближайшие</button>
+  </div>
+</div>
+<script>
+var states = [['По дате, сначала ближайшие', false], ['По цене, сначала дорогие', true], ['По названию, от А до Я', true]], i = 0, c = document.getElementById('c');
+c.addEventListener('click', function () { i = (i + 1) % states.length; c.textContent = states[i][0]; c.classList.toggle('is-changed', states[i][1]); });
+</script>
+</body>
+</html>
