@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/apricot.css"><title>Таблица</title>
+<style>
+  .tip { font-size:12px; line-height:16px; color:var(--ink-2); padding:0 var(--space-4); max-width:420px; }
+</style></head>
+<body>
+<div id="root">
+  <div class="ap-window" id="win">
+    <div class="ap-head">
+      <div class="ap-h">Подписки</div>
+      <span class="ap-chip" id="chip"></span>
+      <div class="ap-iconbtns">
+        <span id="resetSlot"></span>
+        <button class="ap-iconbtn ap-iconbtn-primary" title="Добавить" aria-label="Добавить" id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+      </div>
+    </div>
+    <table class="ap-table" id="t">
+      <thead><tr id="hr"></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="ap-foot"><span class="lbl">Итого в месяц</span><span class="ap-money" id="sum"></span></div>
+    <div class="tip">Нажмите на заголовок столбца, чтобы сменить порядок. Двойной щелчок по строке — редактирование. Галочка «оплачено» видна только у платежей на сегодня. <button class="ap-btn ap-btn-plain" id="restore" style="height:auto;padding:0;font-size:12px">Вернуть пример</button></div>
+  </div>
+</div>
+<script>
+var ICON = {
+  up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>'
+};
+function svg(n, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>'; }
+var SAMPLE = [
+  { name: 'Музыка', days: 0, price: 199 },
+  { name: 'Облачное хранилище 2 ТБ', days: 4, price: 399 },
+  { name: 'Кино', days: 12, price: 299 },
+  { name: 'Почта', days: 21, price: 150 }
+];
+var rows, editing = -1, editW = [0, 0];
+var COLS = { name: { title: 'Название', def: 1 }, days: { title: 'Платёж', def: 1 }, price: { title: 'Цена', def: -1 } };
+var DEFAULT = { key: 'days', dir: 1 }, sort = { key: 'days', dir: 1 };
+var PHRASE = {
+  'days,1': 'По дате, сначала ближайшие', 'days,-1': 'По дате, сначала дальние',
+  'price,-1': 'По цене, сначала дорогие', 'price,1': 'По цене, сначала дешёвые',
+  'name,1': 'По названию, от А до Я', 'name,-1': 'По названию, от Я до А'
+};
+function money(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+function when(d) { return d === 0 ? 'Сегодня' : d === 1 ? 'Завтра' : 'Через ' + d + ' дн.'; }
+function isDefault() { return sort.key === DEFAULT.key && sort.dir === DEFAULT.dir; }
+
+var hr = document.getElementById('hr'), tb = document.getElementById('tb'), chip = document.getElementById('chip'), slot = document.getElementById('resetSlot');
+var prevSortKey = null, hadDone = null;
+
+function renderHead(hasDone) {
+  // Arrow element is kept between renders so the flip can animate
+  ['name', 'days', 'price'].forEach(function (k, i) {
+    var th = hr.children[i];
+    if (!th) { th = document.createElement('th'); if (k === 'price') th.className = 'num'; th.innerHTML = '<button class="ap-th">' + COLS[k].title + '</button>'; hr.appendChild(th); th.firstChild.addEventListener('click', function () { setSort(k); }); }
+    var b = th.firstChild, arrow = b.querySelector('.ap-sort-arrow');
+    if (sort.key === k) {
+      b.setAttribute('aria-sort', sort.dir === 1 ? 'ascending' : 'descending');
+      if (!arrow) { b.insertAdjacentHTML('beforeend', svg('up', 'ap-sort-arrow ap-appear' + (sort.dir === -1 ? ' is-down' : ''))); }
+      else { arrow.classList.toggle('is-down', sort.dir === -1); }
+    } else { b.removeAttribute('aria-sort'); if (arrow) arrow.remove(); }
+  });
+  // Contextual "paid" column: present only while some row can use it
+  var doneTh = hr.querySelector('.done');
+  if (hasDone && !doneTh) { var t = document.createElement('th'); t.className = 'act done';  hr.insertBefore(t, hr.querySelector('.del')); }
+  if (!hasDone && doneTh) doneTh.remove();
+  if (!hr.querySelector('.del')) { var d = document.createElement('th'); d.className = 'act del'; hr.appendChild(d); }
+}
+
+function render() {
+  var hasDone = rows.some(function (r) { return r.days === 0; });
+  var order = rows.map(function (r, i) { return i; }).sort(function (a, b) {
+    var x = rows[a][sort.key], y = rows[b][sort.key];
+    return (typeof x === 'string' ? x.localeCompare(y, 'ru') : x - y) * sort.dir;
+  });
+  renderHead(hasDone);
+  tb.innerHTML = '';
+  order.forEach(function (i) {
+    var r = rows[i], tr = document.createElement('tr');
+    if (i === editing) {
+      tr.className = 'is-editing';
+      tr.innerHTML = '<td><input class="ap-field" style="width:' + editW[0] + 'px" value="' + r.name.replace(/"/g, '&quot;') + '" aria-label="Название"></td><td>' + when(r.days) + '</td><td class="num"><input class="ap-field ap-field-mono" style="width:' + editW[1] + 'px;text-align:right" value="' + r.price + '" aria-label="Цена"></td>';
+    } else {
+      tr.innerHTML = '<td>' + r.name + '</td><td style="color:var(--' + (r.days === 0 ? 'accent-text' : 'ink-2') + ')">' + when(r.days) + '</td><td class="num">' + money(r.price) + '</td>';
+    }
+    if (hasDone) tr.insertAdjacentHTML('beforeend', '<td class="act">' + (r.days === 0 && i !== editing ? '<button class="ap-act ap-act-done' + (hadDone ? '' : ' ap-appear') + '" title="Оплачено" aria-label="Оплачено">' + svg('check') + '</button>' : '') + '</td>');
+    tr.insertAdjacentHTML('beforeend', '<td class="act"><button class="ap-act ap-act-delete" title="Удалить" aria-label="Удалить">' + svg('trash') + '</button></td>');
+    tr.addEventListener('dblclick', function (e) { if (e.target.closest('button,input')) return; editW = [tr.cells[0].clientWidth - 32, Math.max(tr.cells[2].clientWidth - 32, 56)]; editing = i; render(); var f = tb.querySelector('input'); f.focus(); f.select(); });
+    var del = tr.querySelector('.ap-act-delete'); del.addEventListener('click', function () { rows.splice(i, 1); editing = -1; render(); });
+    var done = tr.querySelector('.ap-act-done'); if (done) done.addEventListener('click', function () { done.classList.remove('ap-appear'); done.classList.add('ap-disappear'); done.addEventListener('animationend', function () { r.days = 30; render(); }, { once: true }); });
+    tr.querySelectorAll('input').forEach(function (f) {
+      f.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { var ins = tr.querySelectorAll('input'); r.name = ins[0].value.trim() || r.name; var p = parseInt(ins[1].value, 10); if (p > 0) r.price = p; editing = -1; render(); }
+        if (e.key === 'Escape') { editing = -1; render(); }
+      });
+    });
+    tb.appendChild(tr);
+  });
+  hadDone = hasDone;
+  document.getElementById('sum').textContent = money(rows.reduce(function (s, r) { return s + r.price; }, 0));
+  chip.textContent = PHRASE[sort.key + ',' + sort.dir];
+  chip.classList.toggle('is-changed', !isDefault());
+  // Reset button: only while the order differs from the usual one
+  var btn = slot.firstChild;
+  if (isDefault() && btn && !btn.dataset.busy) { btn.dataset.busy = '1'; btn.classList.remove('ap-appear'); btn.classList.add('ap-disappear'); btn.addEventListener('animationend', function () { if (btn.parentNode) btn.remove(); }, { once: true }); }
+  if (!isDefault() && btn && btn.dataset.busy) { btn.remove(); btn = null; }
+  if (!isDefault() && !btn) {
+    btn = document.createElement('button'); btn.className = 'ap-iconbtn ap-appear'; btn.title = 'Сбросить сортировку'; btn.setAttribute('aria-label', 'Сбросить сортировку'); btn.innerHTML = svg('reset');
+    slot.appendChild(btn);
+    btn.addEventListener('click', function () {
+      if (btn.dataset.busy) return; btn.dataset.busy = '1';
+      sort = { key: DEFAULT.key, dir: DEFAULT.dir }; render();                       // the action happens at once
+      var s = btn.querySelector('svg'); s.classList.add('ap-spin');
+      s.addEventListener('animationend', function () {                                // the button leaves after the turn
+        btn.classList.remove('ap-appear'); btn.classList.add('ap-disappear');
+        btn.addEventListener('animationend', function h(e) { if (e.target !== btn) return; btn.removeEventListener('animationend', h); btn.remove(); });
+      }, { once: true });
+    });
+  }
+}
+function setSort(k) {
+  if (sort.key === k) sort = { key: k, dir: -sort.dir }; else sort = { key: k, dir: COLS[k].def };
+  render();
+}
+function restore() { rows = SAMPLE.map(function (r) { return { name: r.name, days: r.days, price: r.price }; }); editing = -1; render(); }
+document.getElementById('restore').addEventListener('click', restore);
+restore();
+</script>
+</body>
+</html>

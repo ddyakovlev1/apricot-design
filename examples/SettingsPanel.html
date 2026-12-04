@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/apricot.css"><title>Кадр — экспорт</title></head>
+<body>
+<div id="root" style="padding:var(--space-6);max-width:560px">
+  <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6)">
+    <div style="font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Экспорт фото</div>
+    <span class="ap-badge ap-badge-accent">12 файлов</span>
+    <div class="ap-iconbtns" style="margin-left:auto;min-height:36px"><span id="resetSlot"></span></div>
+  </div>
+  <div class="ap-group-label">Формат</div>
+  <div class="ap-card" style="margin-bottom:var(--space-6)">
+    <div class="ap-item"><div class="text"><div class="title">Тип файла</div></div><div class="ap-seg" role="group" aria-label="Тип файла"><button aria-pressed="true">JPEG</button><button aria-pressed="false">PNG</button><button aria-pressed="false">WebP</button></div></div>
+    <div class="ap-item"><div class="text"><div class="title">Качество</div></div><input class="ap-slider" type="range" min="10" max="100" value="85" style="width:160px" aria-label="Качество"><span class="ap-mono" style="width:40px;text-align:right" id="v">85%</span></div>
+  </div>
+  <div class="ap-group-label">Параметры</div>
+  <div class="ap-card" style="margin-bottom:var(--space-6)">
+    <div class="ap-item"><div class="text"><div class="title">Уменьшать до 2048 px</div><div class="desc">По длинной стороне, пропорции сохраняются</div></div><span class="ap-switch"><input type="checkbox" role="switch" checked aria-label="Уменьшать до 2048 px"><span class="track"></span></span></div>
+    <div class="ap-item"><div class="text"><div class="title">Сохранять дату съёмки</div></div><span class="ap-switch"><input type="checkbox" role="switch" checked aria-label="Сохранять дату съёмки"><span class="track"></span></span></div>
+    <div class="ap-item"><div class="text"><div class="title">Добавлять подпись автора</div></div><span class="ap-switch"><input type="checkbox" role="switch" aria-label="Добавлять подпись автора"><span class="track"></span></span></div>
+    <div class="ap-item"><div class="text"><div class="title">Папка</div><div class="desc ap-mono">~/Pictures/Экспорт</div></div><button class="ap-btn ap-btn-plain">Изменить</button></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:var(--space-2)"><button class="ap-btn">Отмена</button><button class="ap-btn ap-btn-primary">Экспортировать</button></div>
+</div>
+<script>
+document.querySelectorAll('.ap-seg').forEach(function (g) {
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+});
+var s = document.querySelector('.ap-slider'), v = document.getElementById('v');
+function upd() { var p = (s.value - s.min) / (s.max - s.min) * 100; s.style.setProperty('--p', p + '%'); v.textContent = s.value + '%'; }
+s.addEventListener('input', upd); upd();
+
+// «Сбросить настройки» появляется только когда что-то отличается от обычного
+var DEF = JSON.stringify(state()), slot = document.getElementById('resetSlot');
+var RESET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
+function state() {
+  return { seg: document.querySelector('.ap-seg [aria-pressed="true"]').textContent, q: s.value,
+           sw: Array.prototype.map.call(document.querySelectorAll('.ap-switch input'), function (x) { return x.checked; }) };
+}
+function apply(st) {
+  document.querySelectorAll('.ap-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x.textContent === st.seg ? 'true' : 'false'); });
+  s.value = st.q; upd();
+  document.querySelectorAll('.ap-switch input').forEach(function (x, i) { x.checked = st.sw[i]; });
+}
+function check() {
+  var changed = JSON.stringify(state()) !== DEF, btn = slot.firstChild;
+  if (changed && btn && btn.dataset.busy) { btn.remove(); btn = null; }
+  if (changed && !btn) {
+    btn = document.createElement('button'); btn.className = 'ap-iconbtn ap-appear'; btn.title = 'Вернуть обычные настройки'; btn.setAttribute('aria-label', 'Вернуть обычные настройки'); btn.innerHTML = RESET;
+    slot.appendChild(btn);
+    btn.addEventListener('click', function () {
+      if (btn.dataset.busy) return; btn.dataset.busy = '1';
+      apply(JSON.parse(DEF));
+      var ic = btn.querySelector('svg'); ic.classList.add('ap-spin');
+      ic.addEventListener('animationend', function () {
+        btn.classList.remove('ap-appear'); btn.classList.add('ap-disappear');
+        btn.addEventListener('animationend', function h(e) { if (e.target !== btn) return; btn.removeEventListener('animationend', h); btn.remove(); });
+      }, { once: true });
+    });
+  } else if (!changed && btn && !btn.dataset.busy) {
+    btn.dataset.busy = '1'; btn.classList.remove('ap-appear'); btn.classList.add('ap-disappear');
+    btn.addEventListener('animationend', function () { if (btn.parentNode) btn.remove(); }, { once: true });
+  }
+}
+document.getElementById('root').addEventListener('input', check);
+document.getElementById('root').addEventListener('change', check);
+document.getElementById('root').addEventListener('click', function (e) { if (e.target.closest('.ap-seg')) check(); });
+</script>
+</body>
+</html>

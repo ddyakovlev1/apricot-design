@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/apricot.css"><title>Анимации</title>
+<style>
+  .demos { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:var(--space-3); padding:var(--space-4); }
+  .demo { background:var(--surface); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:var(--space-4); display:flex; flex-direction:column; gap:var(--space-3); min-height:150px; }
+  .demo .cap { font-size:12px; line-height:16px; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); }
+  .demo .stage { flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); min-height:44px; }
+  .demo .note { font-size:12px; line-height:16px; color:var(--ink-2); }
+  .demo .val { font-family:var(--font-mono); font-size:13px; color:var(--ink-2); white-space:nowrap; }
+  .slot { width:36px; height:36px; flex:none; }
+  .timing { display:flex; flex-wrap:wrap; gap:var(--space-2); padding:0 var(--space-4) var(--space-4); }
+  .timing span { font-size:12px; line-height:16px; color:var(--ink-2); background:var(--surface-2); border-radius:var(--radius-sm); padding:2px var(--space-2); }
+  .timing b { font-weight:500; color:var(--ink); font-family:var(--font-mono); font-size:12px; }
+</style></head>
+<body>
+<div id="root">
+  <div class="demos">
+    <div class="demo">
+      <div class="cap">Сброс — оборот</div>
+      <div class="stage">
+        <span class="ap-chip" id="chip">По цене, сначала дорогие</span>
+        <span class="slot" id="slot"></span>
+      </div>
+      <div class="note">Порядок сбрасывается сразу; иконка делает один оборот против часовой (750 мс), потом кнопка исчезает. <button class="ap-btn ap-btn-plain" id="again" style="height:auto;padding:0;font-size:12px">Изменить снова</button></div>
+    </div>
+    <div class="demo">
+      <div class="cap">Стрелка сортировки</div>
+      <div class="stage">
+        <button class="ap-th" id="th" aria-sort="ascending" style="font-size:15px">Цена <svg class="ap-sort-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+        <span class="val" id="dir">по возрастанию</span>
+      </div>
+      <div class="note">Нажмите на заголовок: стрелка переворачивается на 180° за 380 мс, ease-in-out.</div>
+    </div>
+    <div class="demo">
+      <div class="cap">Появление</div>
+      <div class="stage">
+        <label class="ap-check"><span class="ap-switch"><input type="checkbox" role="switch" id="sw"><span class="track"></span></span></label>
+        <span id="badgeSlot"></span>
+      </div>
+      <div class="note">Свитч: кружок 220 мс, дорожка 200 мс. Плашка проявляется за 320 мс и так же плавно уходит.</div>
+    </div>
+  </div>
+  <div class="timing">
+    <span>наведение <b>140 мс</b></span><span>чекбокс <b>150 мс</b></span><span>дорожка свитча <b>200 мс</b></span><span>кружок свитча <b>220 мс</b></span><span>появление <b>320 мс</b></span><span>переворот <b>380 мс</b></span><span>оборот <b>750 мс</b></span>
+  </div>
+</div>
+<script>
+var RESET_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
+var slot = document.getElementById('slot'), chip = document.getElementById('chip');
+function showReset() {
+  if (slot.firstChild) return;
+  var b = document.createElement('button');
+  b.className = 'ap-iconbtn ap-appear'; b.title = 'Сбросить сортировку'; b.setAttribute('aria-label', 'Сбросить сортировку');
+  b.innerHTML = RESET_SVG; slot.appendChild(b);
+  b.addEventListener('click', function () {
+    if (b.dataset.busy) return; b.dataset.busy = '1';
+    chip.textContent = 'По дате, сначала ближайшие'; chip.classList.remove('is-changed');   // действие — сразу
+    var svg = b.querySelector('svg'); svg.classList.add('ap-spin');
+    svg.addEventListener('animationend', function () {                                         // кнопка — после оборота
+      b.classList.remove('ap-appear'); b.classList.add('ap-disappear');
+      b.addEventListener('animationend', function h(e) { if (e.target !== b) return; b.removeEventListener('animationend', h); b.remove(); });
+    }, { once: true });
+  });
+}
+function changeSort() { chip.textContent = 'По цене, сначала дорогие'; chip.classList.add('is-changed'); showReset(); }
+document.getElementById('again').addEventListener('click', changeSort);
+changeSort();
+
+var th = document.getElementById('th'), dir = document.getElementById('dir');
+th.addEventListener('click', function () {
+  var down = th.getAttribute('aria-sort') === 'ascending';
+  th.setAttribute('aria-sort', down ? 'descending' : 'ascending');
+  th.querySelector('.ap-sort-arrow').classList.toggle('is-down', down);
+  dir.textContent = down ? 'по убыванию' : 'по возрастанию';
+});
+
+var sw = document.getElementById('sw'), bs = document.getElementById('badgeSlot');
+sw.addEventListener('change', function () {
+  var cur = bs.firstChild;
+  if (sw.checked) {
+    if (cur) cur.remove();
+    var c = document.createElement('span'); c.className = 'ap-chip is-changed ap-appear'; c.textContent = 'Включено';
+    bs.appendChild(c);
+  } else if (cur) {
+    cur.classList.remove('ap-appear'); cur.classList.add('ap-disappear');
+    cur.addEventListener('animationend', function () { if (cur.parentNode) cur.remove(); }, { once: true });
+  }
+});
+</script>
+</body>
+</html>
