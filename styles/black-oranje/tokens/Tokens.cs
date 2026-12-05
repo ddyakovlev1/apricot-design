@@ -1,4 +1,4 @@
-// Apricot — токены для десктопных приложений на C# (WinForms). Сгенерированы из tokens.json.
+// Apricot · Black Oranje — токены для десктопных приложений на C# (WinForms). Сгенерированы из tokens.json.
 // Размеры заданы в пикселях при 96 DPI: умножайте на коэффициент DPI (k = DpiX / 96).
 using System.Drawing;
 

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="style.js"></script><title>Строка команды</title></head>
+<body>
+<div id="root" class="ap-col" style="max-width:560px">
+  <div>
+    <div class="ap-tabs" role="tablist" id="tabs"></div>
+    <div class="ap-cmd"><span class="prompt">$</span><code id="cmd"></code><button class="ap-btn" id="copy">Копировать</button></div>
+  </div>
+  <div class="ap-label">Вкладки переключают вариант установки; «Копировать» копирует команду без знака $.</div>
+</div>
+<script>
+var CMDS = [['curl', 'curl -fsSL https://example.com/install | bash'], ['npm', 'npm i -g example-cli'], ['brew', 'brew install example-cli']];
+var tabs = document.getElementById('tabs'), cmd = document.getElementById('cmd'), copy = document.getElementById('copy'), t;
+CMDS.forEach(function (c, i) {
+  var b = document.createElement('button'); b.setAttribute('role', 'tab'); b.textContent = c[0];
+  b.addEventListener('click', function () { pick(i); }); tabs.appendChild(b);
+});
+function pick(i) {
+  tabs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-selected', i === j ? 'true' : 'false'); });
+  cmd.textContent = CMDS[i][1];
+}
+copy.addEventListener('click', function () {
+  try { navigator.clipboard.writeText(cmd.textContent); } catch (e) {}
+  copy.textContent = 'Скопировано'; clearTimeout(t); t = setTimeout(function () { copy.textContent = 'Копировать'; }, 1500);
+});
+pick(0);
+</script>
+</body>
+</html>

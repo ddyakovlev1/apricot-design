@@ -1,4 +1,4 @@
-/* Apricot — component styles. Every value comes from tokens (tokens.css). */
+/* Apricot · Black Oranje — component styles. Every value comes from tokens (tokens.css). */
 body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 20px; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .ap-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-4); }
 .ap-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }

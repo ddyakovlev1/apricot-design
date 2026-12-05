@@ -1,0 +1,95 @@
+/* Apricot · Minimalizm — CSS-переменные, сгенерированы из tokens.json. Только тёмная тема. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* Цвета */
+  --bg: #0c0c0c;
+  --surface: #111111;
+  --surface-2: #181818;
+  --surface-3: #242424;
+  --line: #232323;
+  --line-strong: #333333;
+  --control-border: #6e6e6e;
+  --track-off: #242424;
+  --knob: #8f8f8f;
+  --ink: #ededed;
+  --ink-2: #8f8f8f;
+  --ink-3: #6e6e6e;
+  --accent: #ededed;
+  --accent-hover: #ffffff;
+  --accent-fill: #ededed;
+  --accent-fill-hover: #ffffff;
+  --on-accent: #0c0c0c;
+  --accent-text: #ffffff;
+  --accent-soft: #1f1f1f;
+  --focus-ring: rgba(237, 237, 237, 0.45);
+  --danger: #ff6b61;
+  --success: #3dd16a;
+  --warning: #ffcc33;
+
+  /* Отступы */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-icon-gap: 8px;
+
+  /* Скругления: их нет, всё прямоугольное */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+
+  /* Теней нет: глубину дают рамки и тон */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-knob: none;
+
+  /* Длительности анимаций */
+  --duration-hover: 120ms;
+  --duration-check: 120ms;
+  --duration-track: 160ms;
+  --duration-switch: 160ms;
+  --duration-appear: 200ms;
+  --duration-flip: 240ms;
+  --duration-spin: 500ms;
+
+  /* Кривые анимаций */
+  --ease-out: cubic-bezier(.25, 1, .5, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-switch: cubic-bezier(.25, 1, .5, 1);
+
+  /* Масштаб: при нажатии ничего не сжимается */
+  --scale-press: 1;
+
+  /* Иконки Lucide */
+  --icon-stroke: 1.5;
+  --icon-cap: square;
+  --icon-join: miter;
+
+  /* Шрифты: везде моноширинный */
+  --font-sans: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Раскладка сайта */
+  --sidebar-w: 240px;
+  --content-max: 880px;
+}
+
+/* Стили текста */
+.large-title { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.headline { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.callout { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.mono { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-hover: 0ms; --duration-check: 0ms; --duration-track: 0ms; --duration-switch: 0ms; --duration-appear: 1ms; --duration-flip: 0ms; --duration-spin: 1ms; }
+}

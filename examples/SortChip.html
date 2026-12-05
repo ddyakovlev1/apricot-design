@@ -2,8 +2,11 @@
 <html lang="ru">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../tokens/tokens.css">
-<link rel="stylesheet" href="../components/apricot.css"><title>Плашка состояния</title></head>
+<script src="style.js"></script><title>Плашка состояния</title>
+<style>
+  button.ap-chip { cursor: pointer; font-family: inherit; }
+  html:not([data-style="minimalizm"]) button.ap-chip { border: 0; }
+</style></head>
 <body>
 <div id="root" class="ap-col">
   <div style="display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap">
@@ -13,7 +16,7 @@
   </div>
   <div style="display:flex;gap:var(--space-2);align-items:center">
     <span class="ap-label">Нажмите, чтобы сменить:</span>
-    <button class="ap-chip" id="c" style="border:0;cursor:pointer;font-family:inherit">По дате, сначала ближайшие</button>
+    <button class="ap-chip" id="c">По дате, сначала ближайшие</button>
   </div>
 </div>
 <script>

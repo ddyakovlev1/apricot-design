@@ -1,4 +1,4 @@
-/* Apricot — CSS-переменные, сгенерированы из tokens.json. Только тёмная тема. */
+/* Apricot · Black Oranje — CSS-переменные, сгенерированы из tokens.json. Только тёмная тема. */
 :root {
   color-scheme: dark;
 
@@ -63,6 +63,11 @@
 
   /* Масштаб */
   --scale-press: 0.97;
+
+  /* Иконки Lucide */
+  --icon-stroke: 1.75;
+  --icon-cap: round;
+  --icon-join: round;
 
   /* Шрифты */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
