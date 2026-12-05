@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="style.js"></script>
 <title>Apricot — примеры компонентов</title>
-<link rel="stylesheet" href="../tokens/tokens.css">
 <style>
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
   main { max-width: 980px; margin: 0 auto; padding: var(--space-8) var(--space-4); }
-  h1 { font-size: 28px; line-height: 34px; margin: 0 0 var(--space-2); letter-spacing: -.02em; }
-  p { color: var(--ink-2); margin: 0 0 var(--space-8); }
+  .top { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin: 0 0 var(--space-2); }
+  h1 { font-size: 28px; line-height: 34px; margin: 0; letter-spacing: -.02em; }
+  .top .ap-seg { margin-left: auto; }
+  p.lead { color: var(--ink-2); margin: 0 0 var(--space-8); }
   section { margin-bottom: var(--space-6); }
   h2 { font-size: 15px; font-weight: 600; margin: 0 0 var(--space-2); display: flex; gap: var(--space-3); align-items: baseline; }
   h2 a { font-size: 13px; font-weight: 400; color: var(--accent-text); text-decoration: none; }
@@ -18,23 +19,39 @@
 </head>
 <body>
 <main>
-<h1>Apricot — примеры компонентов</h1>
-<p>Живые примеры: их можно нажимать. Правила по каждому компоненту лежат в папке components, общие правила — в DESIGN.md.</p>
-<section><h2>Обложка <a href="Cover.html">открыть отдельно</a></h2><iframe src="Cover.html" style="height:300px" title="Обложка" loading="lazy"></iframe></section>
-<section><h2>Кнопки <a href="Button.html">открыть отдельно</a></h2><iframe src="Button.html" style="height:120px" title="Кнопки" loading="lazy"></iframe></section>
-<section><h2>Кнопки-иконки <a href="IconButton.html">открыть отдельно</a></h2><iframe src="IconButton.html" style="height:220px" title="Кнопки-иконки" loading="lazy"></iframe></section>
-<section><h2>Свитч <a href="Switch.html">открыть отдельно</a></h2><iframe src="Switch.html" style="height:110px" title="Свитч" loading="lazy"></iframe></section>
-<section><h2>Чекбокс и радио <a href="Checkbox.html">открыть отдельно</a></h2><iframe src="Checkbox.html" style="height:150px" title="Чекбокс и радио" loading="lazy"></iframe></section>
-<section><h2>Сегменты <a href="SegmentedControl.html">открыть отдельно</a></h2><iframe src="SegmentedControl.html" style="height:110px" title="Сегменты" loading="lazy"></iframe></section>
-<section><h2>Поле ввода <a href="TextField.html">открыть отдельно</a></h2><iframe src="TextField.html" style="height:190px" title="Поле ввода" loading="lazy"></iframe></section>
-<section><h2>Слайдер <a href="Slider.html">открыть отдельно</a></h2><iframe src="Slider.html" style="height:110px" title="Слайдер" loading="lazy"></iframe></section>
-<section><h2>Плашка состояния <a href="SortChip.html">открыть отдельно</a></h2><iframe src="SortChip.html" style="height:160px" title="Плашка состояния" loading="lazy"></iframe></section>
-<section><h2>Таблица с сортировкой <a href="DataTable.html">открыть отдельно</a></h2><iframe src="DataTable.html" style="height:620px" title="Таблица с сортировкой" loading="lazy"></iframe></section>
-<section><h2>Контекстное меню <a href="ContextMenu.html">открыть отдельно</a></h2><iframe src="ContextMenu.html" style="height:300px" title="Контекстное меню" loading="lazy"></iframe></section>
-<section><h2>Иконки <a href="Icons.html">открыть отдельно</a></h2><iframe src="Icons.html" style="height:600px" title="Иконки" loading="lazy"></iframe></section>
-<section><h2>Значок приложения <a href="AppIcon.html">открыть отдельно</a></h2><iframe src="AppIcon.html" style="height:220px" title="Значок приложения" loading="lazy"></iframe></section>
-<section><h2>Анимации <a href="Motion.html">открыть отдельно</a></h2><iframe src="Motion.html" style="height:600px" title="Анимации" loading="lazy"></iframe></section>
-<section><h2>Окно программы <a href="SettingsPanel.html">открыть отдельно</a></h2><iframe src="SettingsPanel.html" style="height:640px" title="Окно программы" loading="lazy"></iframe></section>
+  <div class="top">
+    <h1>Apricot — примеры</h1>
+    <div class="ap-seg" role="group" aria-label="Стиль" id="styles"></div>
+  </div>
+  <p class="lead">Живые примеры, их можно нажимать. Разметка у обоих стилей одна и та же, меняются только токены и стили. Правила — в папке styles/&lt;стиль&gt;.</p>
+  <div id="list"></div>
 </main>
+<script>
+var S = window.APRICOT_STYLE;
+var EXAMPLES = [
+  ['Cover', 'Обложка', 300], ['Button', 'Кнопки', 120], ['IconButton', 'Кнопки-иконки', 220], ['Switch', 'Свитч', 110],
+  ['Checkbox', 'Чекбокс и радио', 150], ['SegmentedControl', 'Сегменты', 110], ['TextField', 'Поле ввода', 190],
+  ['Slider', 'Слайдер', 110], ['SortChip', 'Плашка состояния', 160], ['DataTable', 'Таблица с сортировкой', 620],
+  ['ContextMenu', 'Контекстное меню', 300], ['Icons', 'Иконки', 600], ['AppIcon', 'Значок приложения', 220],
+  ['Motion', 'Анимации', 600], ['SettingsPanel', 'Окно программы', 640],
+  ['Nav', 'Навигация сайта', 360, 'minimalizm'], ['CodeLine', 'Строка команды', 200, 'minimalizm']
+];
+var seg = document.getElementById('styles');
+Object.keys(S.all).forEach(function (id) {
+  var b = document.createElement('button');
+  b.textContent = S.all[id]; b.setAttribute('aria-pressed', id === S.id ? 'true' : 'false');
+  b.addEventListener('click', function () { location.search = '?style=' + id; });
+  seg.appendChild(b);
+});
+var list = document.getElementById('list'), q = '?style=' + S.id;
+EXAMPLES.forEach(function (e) {
+  if (e[3] && e[3] !== S.id) return;
+  var s = document.createElement('section');
+  s.innerHTML = '<h2>' + e[1] + ' <a href="' + e[0] + '.html' + q + '">открыть отдельно</a></h2>' +
+    '<iframe src="' + e[0] + '.html' + q + '" style="height:' + e[2] + 'px" title="' + e[1] + '" loading="lazy"></iframe>';
+  list.appendChild(s);
+});
+document.title = 'Apricot · ' + S.name + ' — примеры';
+</script>
 </body>
 </html>

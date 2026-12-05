@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="style.js"></script><title>Навигация сайта</title>
+<style>
+  .ap-layout, .ap-sidebar { min-height: 340px; height: 340px; }
+  .ap-content h1 { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 var(--space-3); }
+  .ap-content p { margin: 0; }
+  .section { display: none; }
+  .section.is-on { display: block; }
+</style></head>
+<body>
+<div id="root" class="ap-layout">
+  <aside class="ap-sidebar">
+    <a class="ap-logo" href="#apps">prototype</a>
+    <ul class="ap-nav">
+      <li><a href="#apps" aria-current="page">Apps</a></li>
+      <li><a href="#web">Web</a></li>
+      <li><a href="#mcp">MCP</a></li>
+    </ul>
+    <div class="ap-sidebar-foot">v0.1 · local</div>
+  </aside>
+  <main class="ap-content">
+    <section id="apps" class="section is-on"><h1>Apps</h1><p class="ap-lead">Раздел приложений. Здесь будет контент.</p></section>
+    <section id="web" class="section"><h1>Web</h1><p class="ap-lead">Раздел веб-проектов. Здесь будет контент.</p></section>
+    <section id="mcp" class="section"><h1>MCP</h1><p class="ap-lead">Раздел MCP-серверов. Здесь будет контент.</p></section>
+  </main>
+</div>
+<script>
+document.querySelectorAll('.ap-nav a').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelectorAll('.ap-nav a').forEach(function (x) { x.removeAttribute('aria-current'); });
+    a.setAttribute('aria-current', 'page');
+    document.querySelectorAll('.section').forEach(function (s) { s.classList.toggle('is-on', '#' + s.id === a.getAttribute('href')); });
+  });
+});
+</script>
+</body>
+</html>
