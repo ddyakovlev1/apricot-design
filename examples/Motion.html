@@ -2,11 +2,11 @@
 <html lang="ru">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../tokens/tokens.css">
-<link rel="stylesheet" href="../components/apricot.css"><title>Анимации</title>
+<script src="style.js"></script><title>Анимации</title>
 <style>
   .demos { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:var(--space-3); padding:var(--space-4); }
   .demo { background:var(--surface); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:var(--space-4); display:flex; flex-direction:column; gap:var(--space-3); min-height:150px; }
+  [data-style="minimalizm"] .demo { border:1px solid var(--line); }
   .demo .cap { font-size:12px; line-height:16px; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); }
   .demo .stage { flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); min-height:44px; }
   .demo .note { font-size:12px; line-height:16px; color:var(--ink-2); }
@@ -25,7 +25,7 @@
         <span class="ap-chip" id="chip">По цене, сначала дорогие</span>
         <span class="slot" id="slot"></span>
       </div>
-      <div class="note">Порядок сбрасывается сразу; иконка делает один оборот против часовой (750 мс), потом кнопка исчезает. <button class="ap-btn ap-btn-plain" id="again" style="height:auto;padding:0;font-size:12px">Изменить снова</button></div>
+      <div class="note">Порядок сбрасывается сразу; иконка делает один оборот против часовой, потом кнопка исчезает. <button class="ap-btn ap-btn-plain" id="again" style="height:auto;padding:0;font-size:12px">Изменить снова</button></div>
     </div>
     <div class="demo">
       <div class="cap">Стрелка сортировки</div>
@@ -33,7 +33,7 @@
         <button class="ap-th" id="th" aria-sort="ascending" style="font-size:15px">Цена <svg class="ap-sort-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
         <span class="val" id="dir">по возрастанию</span>
       </div>
-      <div class="note">Нажмите на заголовок: стрелка переворачивается на 180° за 380 мс, ease-in-out.</div>
+      <div class="note">Нажмите на заголовок: стрелка переворачивается на 180° с ease-in-out.</div>
     </div>
     <div class="demo">
       <div class="cap">Появление</div>
@@ -41,14 +41,19 @@
         <label class="ap-check"><span class="ap-switch"><input type="checkbox" role="switch" id="sw"><span class="track"></span></span></label>
         <span id="badgeSlot"></span>
       </div>
-      <div class="note">Свитч: кружок 220 мс, дорожка 200 мс. Плашка проявляется за 320 мс и так же плавно уходит.</div>
+      <div class="note">Свитч переключается плавно; плашка проявляется и так же плавно уходит.</div>
     </div>
   </div>
-  <div class="timing">
-    <span>наведение <b>140 мс</b></span><span>чекбокс <b>150 мс</b></span><span>дорожка свитча <b>200 мс</b></span><span>кружок свитча <b>220 мс</b></span><span>появление <b>320 мс</b></span><span>переворот <b>380 мс</b></span><span>оборот <b>750 мс</b></span>
-  </div>
+  <div class="timing" id="timing"></div>
 </div>
 <script>
+// Длительности читаются из токенов текущего стиля
+var T = [['наведение', 'hover'], ['чекбокс', 'check'], ['дорожка свитча', 'track'], ['кружок свитча', 'switch'], ['появление', 'appear'], ['переворот', 'flip'], ['оборот', 'spin']];
+var cs = getComputedStyle(document.documentElement);
+document.getElementById('timing').innerHTML = T.map(function (t) {
+  return '<span>' + t[0] + ' <b>' + parseInt(cs.getPropertyValue('--duration-' + t[1]), 10) + ' мс</b></span>';
+}).join('');
+
 var RESET_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
 var slot = document.getElementById('slot'), chip = document.getElementById('chip');
 function showReset() {
