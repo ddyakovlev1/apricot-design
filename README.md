@@ -58,6 +58,7 @@
 | [`examples/`](examples) | Живые HTML-примеры для обоих стилей ([галерея](examples/index.html), стиль выбирается переключателем или `?style=`) |
 | [`skill/apricot-design/SKILL.md`](skill/apricot-design/SKILL.md) | Скилл для AI-агентов (OpenCode, Claude) |
 | [`AGENTS.md`](AGENTS.md) | Короткая инструкция для агентов |
+| [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), [`wrangler.jsonc`](wrangler.jsonc) | Выкладка примеров на Cloudflare при каждом пуше в `main` |
 
 ## Как это устроено
 
