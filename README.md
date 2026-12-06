@@ -4,6 +4,8 @@
 
 **Тип · Стек · Статус:** дизайн-система · CSS-токены, C#/WinForms, JSON, HTML-примеры · в работе.
 
+**Живая страница с дизайнами:** [Apricot в Claude](https://claude.ai/artifact/ArQW7CHYftBgVGq6sX5RZy) — токены, компоненты с превью и правила в одном месте.
+
 ## Что умеет
 
 - Два готовых стиля с общими компонентами и разметкой: **Black Oranje** (десктоп) и **Minimalizm** (сайты и документация).
@@ -96,6 +98,7 @@ DESIGN.md (общие правила и выбор стиля)
 
 ## Где посмотреть
 
-Скачай репозиторий и открой `examples/index.html`. Вверху справа — переключатель Black Oranje / Minimalizm.
+- **Онлайн:** [Apricot в Claude](https://claude.ai/artifact/ArQW7CHYftBgVGq6sX5RZy) — цвета, шрифты, отступы и компоненты с живыми превью.
+- **Локально:** скачай репозиторий и открой `examples/index.html`. Вверху справа — переключатель Black Oranje / Minimalizm.
 
 Иконки Lucide распространяются по лицензии ISC, шрифт IBM Plex Mono — по лицензии SIL OFL.
