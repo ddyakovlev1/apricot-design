@@ -4,7 +4,7 @@
 
 **Тип · Стек · Статус:** дизайн-система · CSS-токены, C#/WinForms, JSON, HTML-примеры · в работе.
 
-**Живая страница с дизайнами:** [Apricot в Claude](https://claude.ai/artifact/ArQW7CHYftBgVGq6sX5RZy) — токены, компоненты с превью и правила в одном месте.
+**Живая страница с примерами:** [apricot-design.ddyakovlev1.workers.dev](https://apricot-design.ddyakovlev1.workers.dev/examples/) — галерея компонентов в обоих стилях, всегда в актуальной версии из этого репозитория.
 
 ## Что умеет
 
@@ -98,7 +98,7 @@ DESIGN.md (общие правила и выбор стиля)
 
 ## Где посмотреть
 
-- **Онлайн:** [Apricot в Claude](https://claude.ai/artifact/ArQW7CHYftBgVGq6sX5RZy) — цвета, шрифты, отступы и компоненты с живыми превью.
+- **Онлайн:** [apricot-design.ddyakovlev1.workers.dev](https://apricot-design.ddyakovlev1.workers.dev/examples/) — та же галерея `examples/`. Выкладывается на Cloudflare автоматически при каждом пуше в `main` ([workflow](.github/workflows/deploy.yml)).
 - **Локально:** скачай репозиторий и открой `examples/index.html`. Вверху справа — переключатель Black Oranje / Minimalizm.
 
 Иконки Lucide распространяются по лицензии ISC, шрифт IBM Plex Mono — по лицензии SIL OFL.

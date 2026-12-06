@@ -1,0 +1,10 @@
+{
+  // Страница примеров Apricot на Cloudflare (только статика).
+  // Папку site/ собирает workflow .github/workflows/deploy.yml из examples/ и styles/.
+  "name": "apricot-design",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site"
+  }
+}
